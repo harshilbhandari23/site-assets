@@ -7,6 +7,9 @@ const CORE = `dau-core-${VERSION}`;
 const PANOS = 'dau-panos-v5';          // new photos: bump this so devices re-download them (old copies are removed on activate)
 const RUNTIME = 'dau-runtime-v1';
 const BASE = new URL('./', self.location).pathname;   // the folder the tour is served from
+// The GitHub Pages copy now forwards visitors to dau-campus-tour.pages.dev, so there this worker
+// removes its saved files and itself instead of caching the tour.
+const RETIRED = /(^|\.)harshilbhandari\.com$|\.github\.io$/.test(self.location.hostname);
 
 const CORE_FILES = [
   './', 'manifest.webmanifest',               // paths are relative to this file, so the tour works in a sub-folder
@@ -21,6 +24,7 @@ const CORE_FILES = [
 ];
 
 self.addEventListener('install', (e) => {
+  if (RETIRED) { e.waitUntil(self.skipWaiting()); return; }
   e.waitUntil((async () => {
     const cache = await caches.open(CORE);
     await cache.addAll(CORE_FILES.map((u) => new Request(u, { cache: 'reload' })));
@@ -29,6 +33,13 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
+  if (RETIRED) {
+    e.waitUntil((async () => {
+      for (const k of await caches.keys()) if (k.startsWith('dau-')) await caches.delete(k);
+      await self.registration.unregister();
+    })());
+    return;
+  }
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if ((k.startsWith('dau-core-') && k !== CORE) || (k.startsWith('dau-panos-') && k !== PANOS)) await caches.delete(k);
     await self.clients.claim();
@@ -69,7 +80,7 @@ async function cacheFirst(req, cacheName) {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  if (RETIRED || req.method !== 'GET') return;
   const url = new URL(req.url);
 
   if (url.origin === location.origin) {
@@ -90,7 +101,7 @@ self.addEventListener('fetch', (e) => {
 // The page asks us to save the photos; we report progress back.
 self.addEventListener('message', (e) => {
   const msg = e.data || {};
-  if (msg.type !== 'cache-panos') return;
+  if (RETIRED || msg.type !== 'cache-panos') return;
   e.waitUntil((async () => {
     const cache = await caches.open(PANOS);
     const urls = msg.urls || [];
