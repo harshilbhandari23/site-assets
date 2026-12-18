@@ -1,0 +1,48 @@
+== https://siddi-walk.vercel.app/scene.spz (Origin: https://siddi-walk.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/siddi-walk/scene.spz
+HTTP/2 200 
+content-type: application/octet-stream
+access-control-allow-origin: *
+content-length: 67353279
+== https://siddi-walk.vercel.app/scene-mobile.spz (Origin: https://siddi-walk.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/siddi-walk/scene-mobile.spz
+HTTP/2 200 
+content-type: application/octet-stream
+access-control-allow-origin: *
+content-length: 22931265
+== https://rani-ki-vav-ar.vercel.app/model.glb?v=sand2 (Origin: https://rani-ki-vav-ar.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/rani-ki-vav-ar/model.glb?v=sand2
+HTTP/2 200 
+content-type: model/gltf-binary
+access-control-allow-origin: *
+content-length: 15144676
+== https://rani-ki-vav-ar.vercel.app/rani-ki-vav-music.mp3 (Origin: https://rani-ki-vav-ar.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/rani-ki-vav-ar/rani-ki-vav-music.mp3
+HTTP/2 200 
+content-type: audio/mp3
+access-control-allow-origin: *
+content-length: 603390
+== https://dau-campus-tour.vercel.app/panos/A.jpg (Origin: https://dau-campus-tour.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/dau-campus-tour/panos/A.jpg
+HTTP/2 200 
+content-type: image/jpeg
+access-control-allow-origin: *
+content-length: 7244393
+== https://dau-campus-tour.vercel.app/panos/signpost-fork.jpg (Origin: https://dau-campus-tour.vercel.app)
+HTTP/2 307 
+content-type: text/plain
+location: https://harshilbhandari.com/site-assets/dau-campus-tour/panos/signpost-fork.jpg
+HTTP/2 200 
+content-type: image/jpeg
+access-control-allow-origin: *
+content-length: 11533679
