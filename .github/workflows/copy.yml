@@ -1,0 +1,39 @@
+name: Copy site files from Vercel (one-time)
+on:
+  push:
+    paths: ['_tools/fetch-list.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files from the live Vercel sites
+        run: |
+          : > _tools/results.tsv
+          while read -r proj path; do
+            [ -z "$proj" ] && continue
+            case "$path" in
+              *.html|*.js|*.json|*.css|*.webmanifest) dest="_src/$proj/$path" ;;
+              *) dest="$proj/$path" ;;
+            esac
+            mkdir -p "$(dirname "$dest")"
+            url="https://$proj.vercel.app/$path"
+            [ "$path" = "index.html" ] && url="https://$proj.vercel.app/"
+            code=$(curl -sL --max-time 300 -o "$dest" -w '%{http_code}' "$url")
+            size=$(stat -c %s "$dest" 2>/dev/null || echo 0)
+            if [ "$code" != "200" ]; then rm -f "$dest"; fi
+            printf '%s\t%s\t%s\t%s\n' "$proj" "$path" "$code" "$size" >> _tools/results.tsv
+          done < _tools/fetch-list.txt
+          # GitHub refuses files over 100 MB; keep a note of any and leave them out
+          find . -path ./.git -prune -o -type f -size +95M -print > _tools/too-big.txt
+          while read -r f; do rm -f "$f"; done < _tools/too-big.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Copy site files from Vercel"
+          git push
