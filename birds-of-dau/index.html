@@ -1597,11 +1597,12 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
  const canDl=()=>dl||!window.claude;
  window.claude?.use?.('downloads').then(d=>{dl=d;if(sheet)$('clBtns').hidden=!canDl()}).catch(()=>{});
 
- // A4 at 200 dpi. Sizes are for composition, not to scale: big birds stay bigger, and the more birds, the closer the sizes.
+ // A4 laid out in 1/200 inch units and painted at 300 dpi (Q). No painting is drawn longer than BIG, so its 640 px print at 240 dpi or better (the peacock: 200).
+ // Sizes are for composition, not to scale: big birds stay bigger, and the more birds, the closer the sizes.
  // (the true-to-scale version is kept in backup/index-true-scale-sheet.html)
- const PW=1654,PH=2339,M=110;
+ const PW=1654,PH=2339,M=110,Q=1.5,BIG=533;
  function makeSheet(list,imgs,who,dstr,logo){
-  const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.imageSmoothingQuality='high';
+  const cv=document.createElement('canvas');cv.width=PW*Q;cv.height=Math.round(PH*Q);const g=cv.getContext('2d');g.scale(Q,Q);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.imageSmoothingQuality='high';
   const ink='#3a2a1f',mut='#7a6555',CW=PW-2*M,CT=M+560,CB=PH-M-90,CH=CB-CT,C=PW/2;
   g.textBaseline='alphabetic';g.textAlign='center';
   if(logo){const lw=560,lh=lw*588/1540;g.drawImage(logo,C-lw/2,M,lw,lh)}
@@ -1610,24 +1611,26 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
   g.font='22px Inter, sans-serif';g.fillStyle=mut;g.fillText('Bird watching session by Harshil Bhandari',C,M+500);
   const N=list.length,many=N>30,GAP=many?22:34,RG=N>40?18:N>20?28:40,fs=N>40?18:N>20?20:23,LW=fs*(many?7.5:9),LH=Math.round(fs*1.18);g.font=`${fs}px "Zilla Slab", Georgia, serif`;
   const wrap=s=>{const out=[];let ln='';for(const w of s.split(' ')){const tr=ln?ln+' '+w:w;if(ln&&g.measureText(tr).width>LW){out.push(ln);ln=w}else ln=tr}out.push(ln);return out};
-  const p=.62-.07*Math.log(N),its=list.map((b,i)=>{const im=imgs[i],r=b.len**p/Math.sqrt(im.naturalWidth*im.naturalHeight),lines=wrap(b.n);
+  const p=Math.min(.42,.62-.07*Math.log(N)),its=list.map((b,i)=>{const im=imgs[i],r=b.len**p/Math.sqrt(im.naturalWidth*im.naturalHeight),lines=wrap(b.n);
    return{b,im,w1:im.naturalWidth*r,h1:im.naturalHeight*r,lines,lw:Math.max(...lines.map(l=>g.measureText(l).width)),lh:lines.length*LH+12}}).sort((a,c)=>c.h1-a.h1);
   // up to 30 birds, the peacock stands at the left at his own size (bk) and the rows fill the space beside him
-  const pi=N>1&&!many?its.findIndex(x=>x.b.id==='indian-peafowl'):-1,big=pi<0?null:its.splice(pi,1)[0],bk=big?(.52-.075*Math.log(N))*CW/big.w1:0;
+  const pi=N>1&&!many?its.findIndex(x=>x.b.id==='indian-peafowl'):-1,big=pi<0?null:its.splice(pi,1)[0],bk=big?Math.min((.52-.075*Math.log(N))*CW/big.w1,1.2*BIG/Math.max(big.w1,big.h1)):0;
   const bx=big?Math.max(big.w1*bk,big.lw)+2*GAP:0,bh=big?big.h1*bk+big.lh:0,cw=CW-bx;
-  const pack=k=>{const rows=[],wid=r=>r.reduce((s,c)=>s+c.bw,0);
-   for(const it of its){const w=it.w1*k,c={it,w,h:it.h1*k,bw:Math.max(w,it.lw)+GAP},r=rows.at(-1);if(c.bw>cw+GAP)return null;r&&wid(r)+c.bw<=cw+GAP?r.push(c):rows.push([c])}
+  const pack=(k,lim=cw)=>{const rows=[],wid=r=>r.reduce((s,c)=>s+c.bw,0);
+   for(const it of its){const w=it.w1*k,c={it,w,h:it.h1*k,bw:Math.max(w,it.lw)+GAP},r=rows.at(-1);if(c.bw>cw+GAP)return null;r&&wid(r)+c.bw<=lim+GAP?r.push(c):rows.push([c])}
    // even the rows out, so no bird or two is left alone at the bottom
-   for(let moved=true;moved;){moved=false;for(let i=rows.length-1;i>0;i--)while(rows[i-1].length>rows[i].length+1&&wid(rows[i])+rows[i-1].at(-1).bw<=cw+GAP){rows[i].unshift(rows[i-1].pop());moved=true}}
+   for(let moved=true;moved;){moved=false;for(let i=rows.length-1;i>0;i--)while(rows[i-1].length>rows[i].length+1&&wid(rows[i])+rows[i-1].at(-1).bw<=lim+GAP){rows[i].unshift(rows[i-1].pop());moved=true}}
    const out=rows.map(r=>({its:r,x:wid(r),h:Math.max(...r.map(c=>c.h)),lh:Math.max(...r.map(c=>c.it.lh))})),used=out.reduce((s,r)=>s+r.h+r.lh+RG,-RG);
    return used<=CH?{rows:out,used}:null};
-  let k=0,hi=Math.min(.45*CH/its[0].h1,bk||1/0);if(pack(hi))k=hi;else for(let i=0;i<30;i++){const mid=(k+hi)/2;pack(mid)?k=mid:hi=mid}
-  const{rows,used}=pack(k),xg=Math.min((CH-Math.max(used,bh))/(rows.length+1),90),all=used+xg*(rows.length-1),tall=Math.max(all,bh);
+  let k=0,hi=Math.min(BIG/Math.max(...its.flatMap(x=>[x.w1,x.h1])),bk*1.1||1/0);if(pack(hi))k=hi;else for(let i=0;i<30;i++){const mid=(k+hi)/2;pack(mid)?k=mid:hi=mid}
+  // few birds: shorter rows, so the group takes the shape of the page instead of one long line
+  let best=pack(k);for(let f=.95;f>.2;f-=.05){const q=pack(k,cw*f);if(!q||q.used/CH>Math.max(...q.rows.map(r=>r.x))/cw*1.15)break;best=q}
+  const{rows,used}=best,xg=Math.min((CH-Math.max(used,bh))/(rows.length+1),130),all=used+xg*(rows.length-1),tall=Math.max(all,bh);
   let y=CT+Math.max(0,CH-tall)/2;
   const put=(it,cx,base,w,h)=>{g.drawImage(it.im,cx-w/2,base-h,w,h);g.fillStyle=ink;g.textAlign='center';it.lines.forEach((l,i)=>g.fillText(l,cx,base+30+i*LH))};
   if(big)put(big,M+bx/2-GAP,y+(tall-bh)/2+big.h1*bk,big.w1*bk,big.h1*bk);
   y+=(tall-all)/2;
-  for(const r of rows){const sum=r.x,gap=Math.min((cw+GAP-sum)/(r.its.length+1),70);let x=M+bx+(cw-(sum-GAP+gap*(r.its.length-1)))/2;
+  for(const r of rows){const sum=r.x,gap=Math.min((cw+GAP-sum)/(r.its.length+1),110);let x=M+bx+(cw-(sum-GAP+gap*(r.its.length-1)))/2;
    for(const c of r.its){put(c.it,x+(c.bw-GAP)/2,y+r.h,c.w,c.h);x+=c.bw+gap}
    y+=r.h+r.lh+RG+xg}
   g.textAlign='center';g.font='22px Inter, sans-serif';g.fillStyle=mut;g.fillText('Dhirubhai Ambani University, Gandhinagar',C,PH-90);
