@@ -656,7 +656,7 @@ main .note{position:static!important;width:auto!important;text-align:left!import
   <label>Date<input id="clDate" type="date"></label>
  </div>
  <div class="cltools"><div class="srch"><input id="clQ" type="search" placeholder="Find a bird" aria-label="Find a bird on the checklist"></div>
-  <div class="clf" id="clF" role="group" aria-label="Show"><button type="button" class="chip" data-f="all" aria-pressed="true">All birds</button><button type="button" class="chip" data-f="now" aria-pressed="false">Here this month</button><button type="button" class="chip" data-f="seen" aria-pressed="false">Ticked</button></div></div>
+  <div class="clf" id="clF" role="group" aria-label="Show"><button type="button" class="chip" data-f="all" aria-pressed="true">All birds</button><button type="button" class="chip" data-f="seen" aria-pressed="false">Ticked</button></div></div>
  <div class="clgrid" id="clGrid"></div>
  <div class="clbar"><span id="clCount" aria-live="polite">0 birds ticked</span><button type="button" class="linkb" id="clClr">Clear all</button><button type="button" class="clgo" id="clGo" disabled>Create my bird sheet</button></div>
  <div class="clout" id="clOut" hidden>
@@ -1579,14 +1579,16 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
 
 // visitor checklist (#checklist) and its to-scale A4 sheet
 {const KEY='dau-checklist',seen=new Set();let fl='all',dl=null,sheet=null;
+ // the checklist lists the peahen as its own tick next to the peacock; sp keeps the species count honest
+ const CL=B.flatMap(b=>b.id==='indian-peafowl'?[b,{...b,id:'indian-peafowl-f',n:'Peahen',len:95,sp:b.id}]:[b]),CBY=Object.fromEntries(CL.map(b=>[b.id,b]));
  const $=i=>document.getElementById(i),grid=$('clGrid'),nm=$('clName'),dt=$('clDate');
  const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
- try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');(s.seen||[]).forEach(id=>BY[id]&&seen.add(id));nm.value=s.name||'';dt.value=s.date||''}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');(s.seen||[]).forEach(id=>CBY[id]&&seen.add(id));nm.value=s.name||'';dt.value=s.date||''}catch(e){}
  if(!dt.value)dt.value=today();
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({seen:[...seen],name:nm.value,date:dt.value}))}catch(e){}};
- grid.innerHTML=B.map(b=>`<div class="clc" data-c="${b.id}"><label><input type="checkbox" data-id="${b.id}"${seen.has(b.id)?' checked':''}>${pic(b.id)}<b>${esc(b.n)}</b><span>${b.len} cm · ${SEA[b.sea][0]}</span></label><button type="button" class="clinfo" data-info="${b.id}" aria-label="About the ${esc(b.n)}">i</button></div>`).join('');
+ grid.innerHTML=CL.map(b=>`<div class="clc" data-c="${b.id}"><label><input type="checkbox" data-id="${b.id}"${seen.has(b.id)?' checked':''}>${pic(b.id)}<b>${esc(b.n)}</b><span>${b.len} cm · ${SEA[b.sea][0]}</span></label><button type="button" class="clinfo" data-info="${b.sp||b.id}" aria-label="About the ${esc(b.n)}">i</button></div>`).join('');
  const show=()=>{const q=$('clQ').value.trim().toLowerCase(),mo=new Date().getMonth();
-  B.forEach(b=>{grid.querySelector(`[data-c="${b.id}"]`).hidden=!((!q||b.n.toLowerCase().includes(q))&&(fl==='all'||fl==='seen'&&seen.has(b.id)||fl==='now'&&b.m[mo]))});
+  CL.forEach(b=>{grid.querySelector(`[data-c="${b.id}"]`).hidden=!((!q||b.n.toLowerCase().includes(q))&&(fl==='all'||fl==='seen'&&seen.has(b.id)||fl==='now'&&b.m[mo]))});
   $('clCount').textContent=`${seen.size} bird${seen.size===1?'':'s'} ticked`;$('clGo').disabled=!seen.size};
  grid.addEventListener('change',e=>{const c=e.target.closest('[data-id]');if(!c)return;c.checked?seen.add(c.dataset.id):seen.delete(c.dataset.id);save();show()});
  grid.addEventListener('click',e=>{const t=e.target.closest('[data-info]');if(t)openBird(t.dataset.info)});
@@ -1607,8 +1609,8 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
   g.textBaseline='alphabetic';g.textAlign='center';
   if(logo){const lw=560,lh=lw*588/1540;g.drawImage(logo,C-lw/2,M,lw,lh)}
   g.fillStyle=ink;g.font='400 92px Inter, sans-serif';g.fillText('Birds I saw at DAU Campus',C,M+350);
-  g.font='32px "Zilla Slab", Georgia, serif';g.fillStyle=mut;g.fillText([who,dstr,`${list.length} species`].filter(Boolean).join('  ·  '),C,M+410);
-  g.font='22px Inter, sans-serif';g.fillStyle='#1c1917';g.fillText('Bird watching session by Harshil Bhandari',C,M+500);
+  g.font='32px "Zilla Slab", Georgia, serif';g.fillStyle=mut;g.fillText([who,dstr,`${new Set(list.map(b=>b.sp||b.id)).size} species`].filter(Boolean).join('  ·  '),C,M+410);
+  g.font='22px Inter, sans-serif';g.fillStyle=mut;g.fillText('Bird watching session by Harshil Bhandari',C,M+500);
   const fs=list.length>40?18:list.length>20?20:23,LW=fs*9,LH=Math.round(fs*1.18);g.font=`${fs}px "Zilla Slab", Georgia, serif`;
   const wrap=s=>{const out=[];let ln='';for(const w of s.split(' ')){const tr=ln?ln+' '+w:w;if(ln&&g.measureText(tr).width>LW){out.push(ln);ln=w}else ln=tr}out.push(ln);return out};
   const its=list.map((b,i)=>{const im=imgs[i],r=b.len/Math.max(im.naturalWidth,im.naturalHeight),lines=wrap(b.n);
@@ -1637,7 +1639,7 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
   return new Blob(parts,{type:'application/pdf'})};
  const blob=(cv,t,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),t,q));
  $('clGo').addEventListener('click',async()=>{const go=$('clGo'),msg=$('clMsg');go.disabled=true;go.textContent='Painting your sheet…';
-  try{const list=B.filter(b=>seen.has(b.id));
+  try{const list=CL.filter(b=>seen.has(b.id));
    await Promise.all(['400 92px Inter','22px Inter','32px "Zilla Slab"'].map(f=>document.fonts.load(f))).catch(()=>{});
    const imgs=await Promise.all(list.map(b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=`birds/${b.id}.webp`})));
    const logo=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='logo/alumni-connect.svg'});
