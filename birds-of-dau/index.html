@@ -619,7 +619,7 @@ main .note{position:static!important;width:auto!important;text-align:left!import
  <div class="wide">
   <p class="part sans" style="text-align:center">Field guide</p>
   <h2 style="text-align:center">for birds at DAU campus</h2>
-  <div class="gtools"><input id="gQ" list="names" placeholder="Search by name, colour or habitat…" aria-label="Search the field guide"><div id="gSeg" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="gHab" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by where the bird lives"></div><div id="gEase" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by how easy the bird is to see"></div></div>
+  <div class="gtools"><input id="gQ" list="names" placeholder="Search by name, colour or habitat…" aria-label="Search the field guide"><div id="gSeg" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="gHab" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by where the bird lives"></div></div>
   <div class="grid" id="grid"></div>
   <p class="small" id="gcount" style="margin-top:12px"></p>
   <p style="text-align:center;margin:28px 0 0"><a class="clcta sec sans" href="#top" style="margin:0">↑ Back to top</a></p>
@@ -1369,9 +1369,9 @@ const wKey=document.getElementById('wKey');wKey.innerHTML=Object.keys(SEA).map(k
 wKey.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(!c)return;wSea=wSea===c.dataset.s?null:c.dataset.s;wKey.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===wSea));wHi=null;applyW()});
 
 // field guide
-const gQ=document.getElementById('gQ'),grid=document.getElementById('grid'),gSeg=document.getElementById('gSeg');let gS='all',gH='all',gE='all';
+const gQ=document.getElementById('gQ'),grid=document.getElementById('grid'),gSeg=document.getElementById('gSeg');let gS='all',gH='all';
 gSeg.innerHTML=[['all','All']].concat(Object.keys(SEA).map(k=>[k,SEA[k][0]])).map(([k,l])=>`<button type="button" class="chip" data-s="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
-function renderG(){const q=gQ.value.trim().toLowerCase();const l=B.filter(b=>(gS==='all'||b.sea===gS)&&(gH==='all'||HG[gH][1].includes(b.id))&&(gE==='all'||XB[b.id][3]==gE)&&(!q||[b.n,b.sci,b.loc,b.col,b.hab,b.type,b.typ,lnOf(b)].join(' ').toLowerCase().includes(q)));
+function renderG(){const q=gQ.value.trim().toLowerCase();const l=B.filter(b=>(gS==='all'||b.sea===gS)&&(gH==='all'||HG[gH][1].includes(b.id))&&(!q||[b.n,b.sci,b.loc,b.col,b.hab,b.type,b.typ,lnOf(b)].join(' ').toLowerCase().includes(q)));
  grid.innerHTML=l.map(b=>`<button type="button" class="tile" data-id="${b.id}">${pic(b.id)}<b>${esc(b.n)}</b><span><i style="background:${SEA[b.sea][2]}"></i>${SEA[b.sea][0]}</span></button>`).join('');document.getElementById('gcount').textContent=`Showing ${l.length} of ${B.length} species`}
 gQ.addEventListener('input',renderG);gSeg.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(!c)return;gS=c.dataset.s;gSeg.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===gS));renderG()});
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openBird(t.dataset.id)});
@@ -1683,9 +1683,7 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
   ['pCam','pGal'].forEach(i=>{const el=document.getElementById(i);el.addEventListener('change',()=>{go(el.files[0]);el.value=''})});
  }).catch(()=>{})}
 
-// ease filter, step-by-step helper
-{const gEase=document.getElementById('gEase');gEase.innerHTML=[['all','Any']].concat(EASE.map((l,i)=>[i,l]).filter(x=>x[1])).map(([k,l])=>`<button type="button" class="chip" data-e="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
- gEase.addEventListener('click',e=>{const c=e.target.closest('[data-e]');if(!c)return;gE=c.dataset.e;gEase.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===gE));renderG()})}
+// step-by-step helper
 {const SZ=[['s','Sparrow-sized or smaller',l=>l<18],['m','About myna-sized',l=>l>=18&&l<27],['p','About pigeon-sized',l=>l>=27&&l<37],['c','Crow-sized or bigger',l=>l>=37]],
  CL=[['k','Black'],['w','White'],['g','Grey'],['b','Brown'],['n','Green'],['y','Yellow'],['r','Red or orange'],['u','Blue'],['p','Pink or purple']],
  WR=[['g','On the ground'],['w','In or by water'],['t','In a tree or bush'],['p','On a wire, roof or post'],['a','Flying overhead']];
