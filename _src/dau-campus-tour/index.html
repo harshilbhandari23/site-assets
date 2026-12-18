@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <title>DAU Campus Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.min.js",
+        "three/addons/": "/vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="welcome" id="welcome" aria-label="Welcome to the virtual tour of DAU campus">
+    <img src="assets/dau-logo.png" alt="Dhirubhai Ambani University" width="519" height="272" />
+    <p>Welcome to the Virtual Tour<br />of DAU Campus</p>
+  </div>
+  <!-- Refraction map for the liquid-glass edge (Chromium uses it; other browsers fall back to blur) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <div id="stage"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="left-stack">
+    <div class="glass chip scene-chip" id="sceneChip">
+      <span class="code-badge" id="sceneCode">⌂</span>
+      <div class="chip-text">
+        <span class="eyebrow" id="tourTitle">DAU Campus Tour</span>
+        <span class="scene-name" id="sceneName">Loading…</span>
+      </div>
+    </div>
+    <a class="glass chip directions-btn" id="btnDirections" target="_blank" rel="noopener" aria-label="Get directions to here" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 14v-2.5a1.5 1.5 0 0 1 1.5-1.5H15"/><path d="M13 8l2 2-2 2"/></svg>
+      <span>Get directions<br />on Google Maps</span>
+    </a>
+    </div>
+  </header>
+
+  <!-- Bottom navigation: Home · Back · Maps -->
+  <nav class="glass navbar" id="navbar" aria-label="Tour navigation">
+    <span class="nav-blob" id="navBlob"></span>
+    <button class="nav-btn" id="navBack" data-nav="back">
+      <svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7"/><path d="M3.5 12H21"/></svg>
+      <span>Back</span>
+    </button>
+    <button class="nav-btn" id="navHome" data-nav="home">
+      <svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="navMap" data-nav="map">
+      <svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+      <span>Maps</span>
+    </button>
+    <button class="nav-btn" id="navVR" data-nav="vr" hidden title="Enter VR (Meta Quest)">
+      <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2a2 2 0 0 1-1.7-.95l-.9-1.5a.8.8 0 0 0-1.4 0l-.9 1.5A2 2 0 0 1 8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/></svg>
+      <span>VR</span>
+    </button>
+  </nav>
+
+  <!-- Mini map (bottom right, sits just above the nav bar) -->
+  <aside class="glass minimap" id="minimap" aria-label="Mini map">
+    <div class="mini-head">
+      <span class="mini-title"><span class="mini-dot"></span><span id="miniHere">Main Gate</span></span>
+      <span class="mini-actions">
+        <button class="mini-btn" id="miniExpand" title="Open full map (M)">
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+        </button>
+        <button class="mini-btn" id="miniToggle" title="Hide mini map">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </span>
+    </div>
+    <div class="mini-body">
+      <div class="mini-inner" id="miniInner">
+        <img id="miniImg" alt="" draggable="false" />
+        <div class="mini-pins" id="miniPins"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="tooltip glass" id="tooltip" hidden></div>
+  <div class="hint glass" id="hint">Drag to look around · Tap arrows to walk</div>
+
+  <!-- Info hotspot card -->
+  <div class="scrim" id="infoScrim" hidden>
+    <article class="glass card info-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <button class="close-btn" data-close>×</button>
+      <h2 id="infoTitle"></h2>
+      <p id="infoText"></p>
+      <img id="infoImg" alt="" hidden />
+    </article>
+  </div>
+
+  <!-- Campus map -->
+  <div class="scrim" id="mapScrim" hidden>
+    <section class="glass card map-card" role="dialog" aria-modal="true" aria-label="Campus map">
+      <div class="map-head">
+        <div>
+          <span class="eyebrow">Campus map</span>
+          <h2>Where to next?</h2>
+        </div>
+        <div class="map-head-right">
+          <label class="search glass-inset">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="mapSearch" placeholder="Search places" autocomplete="off" />
+          </label>
+          <button class="close-btn" data-close>×</button>
+        </div>
+      </div>
+      <div class="map-body">
+        <div class="map-frame glass-inset" id="mapFrame">
+          <div class="map-inner" id="mapInner">
+            <img id="mapImg" alt="DAU campus map" draggable="false" />
+            <div class="pins" id="mapPins"></div>
+          </div>
+          <div class="map-edit-banner" id="mapEditBanner" hidden>Edit mode: click the map to place the pin for <b id="mapEditScene"></b></div>
+        </div>
+        <ul class="place-list" id="placeList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Editor -->
+  <aside class="glass editor" id="editor" hidden>
+    <div class="ed-head">
+      <div>
+        <span class="eyebrow">Tour editor</span>
+        <h3 id="edSceneTitle">Scene</h3>
+      </div>
+      <button class="close-btn" id="edClose">×</button>
+    </div>
+
+    <div class="ed-tabs glass-inset" role="tablist">
+      <button class="ed-tab active" data-tab="scene">Scene</button>
+      <button class="ed-tab" data-tab="hotspot">Hotspot</button>
+      <button class="ed-tab" data-tab="tour">Tour</button>
+    </div>
+
+    <!-- Scene tab -->
+    <section class="ed-pane" data-pane="scene">
+      <label class="field"><span>Go to scene</span>
+        <select id="edScenePick"></select>
+      </label>
+      <div class="drop glass-inset" id="edDrop">
+        <img id="edThumb" alt="" />
+        <div>
+          <b>360° image</b>
+          <small id="edImgStatus">Equirectangular, 2:1 (e.g. 6000×3000)</small>
+          <label class="btn small">Upload image<input type="file" id="edFile" accept="image/*" hidden /></label>
+        </div>
+      </div>
+      <div class="row">
+        <label class="field grow"><span>Name</span><input id="edName" /></label>
+        <label class="field code"><span>Map code</span><input id="edCode" maxlength="3" /></label>
+      </div>
+      <label class="field"><span>Description</span><textarea id="edDesc" rows="2"></textarea></label>
+      <div class="row wrap">
+        <button class="btn" id="edSetView">Use current view as start</button>
+        <button class="btn" id="edSetHome">Make home scene</button>
+        <button class="btn" id="edPlacePin">Place on map</button>
+        <button class="btn" id="edAim">Set map direction</button>
+      </div>
+      <p class="help" id="edAimHelp"></p>
+      <div class="row">
+        <label class="field grow"><span>Latitude</span><input id="edLat" inputmode="decimal" placeholder="23.18850" /></label>
+        <label class="field grow"><span>Longitude</span><input id="edLng" inputmode="decimal" placeholder="72.62978" /></label>
+      </div>
+      <p class="help">Used by the “Get directions” button. Tip: paste a Google Maps link or “lat, lng” into Latitude.</p>
+      <div class="ed-sep"></div>
+      <span class="eyebrow">Add to this scene</span>
+      <div class="row tool-row">
+        <button class="btn tool" id="toolNav" data-tool="nav">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 12h4v8h6v-8h4z"/></svg> Direction arrow
+        </button>
+        <button class="btn tool" id="toolInfo" data-tool="info">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg> Info hotspot
+        </button>
+      </div>
+      <p class="help" id="toolHelp">Pick a tool, then click in the panorama to place it. Drag any hotspot to move it.</p>
+      <ul class="hs-list" id="edHsList"></ul>
+      <div class="row wrap">
+        <button class="btn ghost" id="edAddScene">+ New scene</button>
+        <button class="btn danger ghost" id="edDelScene">Delete scene</button>
+      </div>
+    </section>
+
+    <!-- Hotspot tab -->
+    <section class="ed-pane" data-pane="hotspot" hidden>
+      <p class="help" id="hsEmpty">Select a hotspot in the panorama or in the Scene list.</p>
+      <div id="hsForm" hidden>
+        <div class="seg glass-inset" id="hsType">
+          <button data-type="nav">Direction arrow</button>
+          <button data-type="info">Info</button>
+        </div>
+        <div data-for="nav">
+          <label class="field"><span>Links to scene</span><select id="hsTarget"></select></label>
+          <label class="field"><span>Label</span><input id="hsLabel" placeholder="Defaults to scene name" /></label>
+          <label class="field"><span>Arrow rotation <output id="hsRotOut">0°</output></span>
+            <input type="range" id="hsRot" min="-180" max="180" step="5" value="0" />
+          </label>
+          <label class="check"><input type="checkbox" id="hsTwoWay" checked /> Also create return arrow in the linked scene</label>
+        </div>
+        <div data-for="info" hidden>
+          <label class="field"><span>Title</span><input id="hsTitle" /></label>
+          <label class="field"><span>Text</span><textarea id="hsText" rows="4"></textarea></label>
+          <label class="field"><span>Image URL (optional)</span><input id="hsImg" placeholder="https://…" /></label>
+        </div>
+        <div class="row">
+          <label class="field grow"><span>Yaw°</span><input type="number" id="hsYaw" step="0.5" /></label>
+          <label class="field grow"><span>Pitch°</span><input type="number" id="hsPitch" step="0.5" /></label>
+        </div>
+        <div class="row wrap">
+          <button class="btn" id="hsGo">Go to linked scene</button>
+          <button class="btn" id="hsLook">Look at it</button>
+          <button class="btn danger" id="hsDelete">Delete</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tour tab -->
+    <section class="ed-pane" data-pane="tour" hidden>
+      <label class="field"><span>Tour title</span><input id="tourTitleIn" /></label>
+      <p class="help">Changes save automatically in this browser. To publish, export <code>tour.json</code> into the <code>data/</code> folder and put the 360 images in <code>panos/</code> with the file names shown below.</p>
+      <div class="row wrap">
+        <button class="btn" id="edExport">Export tour.json</button>
+        <button class="btn" id="edExportImgs">Download uploaded images</button>
+        <label class="btn">Import tour.json<input type="file" id="edImport" accept="application/json,.json" hidden /></label>
+      </div>
+      <div class="ed-sep"></div>
+      <span class="eyebrow">Image checklist</span>
+      <ul class="check-list" id="edChecklist"></ul>
+      <div class="ed-sep"></div>
+      <button class="btn danger ghost" id="edReset">Reset everything to defaults</button>
+    </section>
+  </aside>
+
+  <div class="toast glass" id="toast" hidden></div>
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="glass loader-badge"><span class="spinner"></span></div>
+    <span id="loaderText" hidden></span>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
