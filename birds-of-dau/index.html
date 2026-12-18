@@ -1582,7 +1582,7 @@ document.getElementById('dlgB').addEventListener('click',e=>{const t=e.target.cl
  try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');(s.seen||[]).forEach(id=>CBY[id]&&seen.add(id));nm.value=s.name||'';dt.value=s.date||''}catch(e){}
  if(!dt.value)dt.value=today();
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({seen:[...seen],name:nm.value,date:dt.value}))}catch(e){}};
- grid.innerHTML=CL.map(b=>`<div class="clc" data-c="${b.id}"><label><input type="checkbox" data-id="${b.id}"${seen.has(b.id)?' checked':''}>${pic(b.id)}<b>${esc(b.n)}</b><span>${b.len} cm · ${SEA[b.sea][0]}</span></label><button type="button" class="clinfo" data-info="${b.sp||b.id}" aria-label="About the ${esc(b.n)}">i</button></div>`).join('');
+ grid.innerHTML=CL.map(b=>`<div class="clc" data-c="${b.id}"><label><input type="checkbox" data-id="${b.id}"${seen.has(b.id)?' checked':''}>${pic(b.id)}<b>${esc(b.n)}</b><span>${SEA[b.sea][0]}</span></label><button type="button" class="clinfo" data-info="${b.sp||b.id}" aria-label="About the ${esc(b.n)}">i</button></div>`).join('');
  const show=()=>{const q=$('clQ').value.trim().toLowerCase(),mo=new Date().getMonth();
   CL.forEach(b=>{grid.querySelector(`[data-c="${b.id}"]`).hidden=!((!q||b.n.toLowerCase().includes(q))&&(fl==='all'||fl==='seen'&&seen.has(b.id)||fl==='now'&&b.m[mo]))});
   $('clCount').textContent=`${seen.size} bird${seen.size===1?'':'s'} ticked`;$('clGo').disabled=!seen.size};
