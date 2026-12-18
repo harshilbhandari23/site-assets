@@ -1,9 +1,0 @@
-{
-  "name": "Siddi walkthrough",
-  "short_name": "Siddi walk",
-  "start_url": ".",
-  "display": "fullscreen",
-  "orientation": "landscape",
-  "background_color": "#111111",
-  "theme_color": "#111111"
-}
