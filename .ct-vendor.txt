@@ -1,9 +1,0 @@
-vendor/three/LICENSE e64e644435ab71c7a646b90d47843001ed4eecc3
-vendor/three/addons/libs/motion-controllers.module.js 5719720c6057664ba10c428d139bc24dae6f5b45
-vendor/three/addons/loaders/GLTFLoader.js 72125f26c5decd82596f4df9ccd84a1a0377bf43
-vendor/three/addons/utils/BufferGeometryUtils.js 1fbbb6214482802797103dbce6c9856a39b6ce7a
-vendor/three/addons/webxr/XRControllerModelFactory.js 0f3d47ed01ac832491484f6c6410eaea3267eb3c
-vendor/three/addons/webxr/XRHandMeshModel.js 8203aead35fb961679f6e78cb8cbe4b537bfb27c
-vendor/three/addons/webxr/XRHandModelFactory.js 3018efe4e344d85f511ca7932fae930d7e7ca598
-vendor/three/addons/webxr/XRHandPrimitiveModel.js b2492888194d31c29123be7d563f73be00c96aa4
-vendor/three/three.module.min.js 512c8b83df15a015a5ed8fcf7e580be4b46ce4ee
