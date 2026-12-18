@@ -1,0 +1,38 @@
+name: cf-check
+on:
+  push:
+    branches: [cf-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: README.md
+      - name: check
+        run: |
+          total=0; bad=0
+          for site in dau-campus-tour birds-of-dau siddi-walk rani-ki-vav-ar rani-ki-vav-visitor-study sdg-card-icons hb-ar cal-ar dau-ar panda-letter-hb; do
+            n=0; b=0
+            while IFS=$'\t' read -r meta path; do
+              sha=$(echo "$meta" | awk '{print $3}')
+              rel=${path#$site/}
+              case "$rel" in _headers|_redirects) continue;; esac
+              url="https://$site.pages.dev/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$rel")"
+              if [ "$path" = siddi-walk/scene.spz ]; then
+                r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$url"); echo "REDIR $r"; continue
+              fi
+              code=$(curl -sL -o /tmp/f -w '%{http_code}' "$url")
+              got=$(git hash-object /tmp/f)
+              n=$((n+1))
+              if [ "$code" != 200 ] || [ "$got" != "$sha" ]; then b=$((b+1)); echo "BAD $code $path"; fi
+            done < <(git ls-tree -r main -- "$site/")
+            echo "SITE $site files=$n bad=$b"
+            total=$((total+n)); bad=$((bad+b))
+          done
+          echo "TOTAL files=$total bad=$bad"
+          for u in dau-campus-tour.pages.dev/ dau-campus-tour.pages.dev/sw.js dau-campus-tour.pages.dev/manifest.webmanifest hb-ar.pages.dev/models/toy-ar.usdz cal-ar.pages.dev/models/calendar.usdz dau-ar.pages.dev/models/memento.usdz siddi-walk.pages.dev/scene-mobile.spz rani-ki-vav-ar.pages.dev/model.glb birds-of-dau.pages.dev/; do
+            echo "CT $u $(curl -s -o /dev/null -D - https://$u | grep -i '^content-type' | tr -d '\r')"
+          done
