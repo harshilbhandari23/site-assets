@@ -7,7 +7,7 @@ const CORE = `dau-core-${VERSION}`;
 const PANOS = 'dau-panos-v5';          // new photos: bump this so devices re-download them (old copies are removed on activate)
 const RUNTIME = 'dau-runtime-v1';
 const BASE = new URL('./', self.location).pathname;   // the folder the tour is served from
-// The GitHub Pages copy now forwards visitors to tour.harshilbhandari.com, so there this worker
+// The GitHub Pages copy now forwards visitors to dau-campus-tour.harshilbhandari.com, so there this worker
 // removes its saved files and itself instead of caching the tour.
 const RETIRED = /^(www\.)?harshilbhandari\.com$|\.github\.io$/.test(self.location.hostname);
 
