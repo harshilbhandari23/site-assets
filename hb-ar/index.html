@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>HB Paper Toy</title>
+<style>
+  :root { --fg: #fff; --bg: #14141a; --accent: #ffd84d; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+  #overlay { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  #hint { background: rgba(0,0,0,.55); padding: 8px 14px; border-radius: 999px; font-size: 14px; text-align: center; }
+  #hint:empty { display: none; }
+  /* margin-top keeps this at the bottom even when the hint above it is empty. */
+  #actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; max-width: 320px; }
+  .btn { pointer-events: auto; display: block; width: 100%; padding: 14px 20px; border: 0; border-radius: 14px; text-align: center;
+    background: var(--accent); color: #14141a; font: 600 16px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; }
+  .btn.ghost { background: rgba(255,255,255,.16); color: var(--fg); }
+  #prompt { position: fixed; left: 16px; right: 16px; top: 70%; text-align: center; pointer-events: none;
+    font-size: 24px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.7); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { #prompt { animation: none; } }
+  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  [hidden] { display: none !important; }
+  /* Quick Look requires an <img> as the first child of a[rel=ar]. */
+  #iosAr img { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="overlay">
+  <div id="flash"></div>
+  <div id="hint">Loading…</div>
+  <div id="prompt" hidden>Tap to activate</div>
+  <div id="actions">
+    <a id="website" class="btn" href="https://harshilbhandari.com" target="_blank" rel="noopener" hidden>Visit my website</a>
+    <button id="startAr" class="btn" hidden>Start AR</button>
+    <!-- main.js adds the flat banner for Apple's AR viewer to this link. -->
+    <a id="iosAr" class="btn" rel="ar" href="./models/toy-ar.usdz" hidden><img src="./icon.png" alt="">View in your room</a>
+    <button id="replace" class="btn ghost" hidden>Move it</button>
+    <button id="exitAr" class="btn ghost" hidden>Exit AR</button>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

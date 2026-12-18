@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Message For You</title>
+
+  <!-- WhatsApp & Social Media Preview Cards -->
+  <meta property="og:title" content="A Letter from Panda">
+  <meta property="og:description" content="Tap to oepn the letter">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1200&auto=format&fit=crop&q=80">
+  <meta property="og:type" content="website">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .cover-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .title {
+      font-size: 1.35rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      background: #fa60db;
+      /* WhatsApp Accent Green */
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      background: #fa60db;
+    }
+
+    /* Hidden Reveal Message */
+    .reveal-box {
+      max-height: 0;
+      opacity: 0;
+      overflow-y: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+      background-color: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      margin-top: 0;
+      text-align: left;
+    }
+
+    .reveal-box.open {
+      max-height: 220px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      opacity: 1;
+      margin-top: 20px;
+      padding: 16px;
+    }
+
+    .reveal-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img class="cover-image"
+      src="https://static.vecteezy.com/system/resources/previews/017/265/222/non_2x/cute-panda-holding-a-love-letter-cartoon-mascot-doodle-art-hand-drawn-outline-concept-kawaii-icon-illustration-vector.jpg"
+      alt="Cover">
+    <div class="content">
+      <h1 class="title">A Letter from Panda</h1>
+      <p class="subtitle">for my Baby</p>
+
+      <button class="cta-btn" id="revealBtn" onclick="toggleMessage()">Tap to open the Letter</button>
+
+      <div class="reveal-box" id="messageBox">
+        <p class="reveal-text">
+          Baby,<br><br>
+          It has been a long time since I wrote something for you, and I believe this letter is much needed. I'm writing
+          this not to give you advice, but to remind you to look back and see how far you have come. I am genuinely
+          happy to see your progress.<br><br>
+          I have one request: please don’t be too harsh on yourself. You are doing really well. I know you have a habit
+          of self-criticism, which is necessary for improvement, but in that process, you often underestimate yourself.
+          I know you want to learn a lot from this course and become a good designer, and I am damn sure that you will.
+          Just remember, don’t underestimate your abilities. You are doing great!<br><br>
+          Lots of love from Pada ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMessage() {
+      const box = document.getElementById('messageBox');
+      const btn = document.getElementById('revealBtn');
+
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Hide Message' : 'Tap to open the Letter';
+    }
+  </script>
+
+</body>
+
+</html>

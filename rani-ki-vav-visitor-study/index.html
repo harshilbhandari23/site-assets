@@ -1,0 +1,285 @@
+<meta charset="utf-8">
+<title>Rani ki Vav Visitor Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap">
+<style>
+/* Layout: research dashboard-article. Sticky anchor nav, hero with stat tiles, numbered sections with kicker + conclusion-style headings, labelled callouts, drawn charts. */
+:root{
+  --bg:#ffffff; --card:#ffffff; --fg:#162033; --muted:#566178; --rule:#d9dfeb; --accent:#2b3d8f; --accent-soft:#e7ebf8;
+  --warm:#a8610d; --warm-soft:#f9eedd; --good:#1d6b4f; --good-soft:#e2f2ea;
+  --s3:#b7c0d6; --s4:#6f86d1; --s5:#2b3d8f; --track:#e3e8f2; --txt-on:#ffffff;
+  color-scheme:light;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--rule)}
+nav .wrap{padding-block:8px}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.menu-btn{display:none;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 6px;font:inherit;font-size:14px;font-weight:600;color:var(--fg);cursor:pointer;border-radius:6px}
+.menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menu-btn .bars{position:relative;width:20px;height:14px;flex:none}
+.menu-btn .bars i{position:absolute;left:0;width:100%;height:2px;background:var(--fg);border-radius:2px;transition:transform .2s,opacity .2s,top .2s}
+.menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:6px}.menu-btn .bars i:nth-child(3){top:12px}
+nav.open .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+nav.open .bars i:nth-child(2){opacity:0}
+nav.open .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+@media(max-width:700px){
+  .menu-btn{display:flex}
+  nav .links{display:none;flex-direction:column;gap:2px;overflow:visible;padding:4px 0 10px}
+  nav.open .links{display:flex}
+  nav .links a{font-size:15px;padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.menu-btn .bars i{transition:none}}
+nav a{flex:none;font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+header{padding-block:56px 30px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 16px;max-width:none;text-wrap:balance}
+.sub{font-size:19px;color:var(--muted);max-width:none;margin:0 0 18px}
+.byline{font-size:14.5px;color:var(--muted);margin:0 0 30px}.byline b{color:var(--fg);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.tile b{display:block;font-family:var(--display);font-size:44px;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+section{padding-block:46px 8px;border-top:1px solid var(--rule)}
+.kick{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 16px;text-wrap:balance;max-width:none}
+h3{font-family:var(--body);font-size:17px;font-weight:600;margin:28px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:none}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;max-width:none}
+.callout b.l{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.callout p{margin:0}
+.callout.warm{border-color:var(--warm);background:var(--warm-soft)}.callout.warm b.l{color:var(--warm)}
+.callout.good{border-color:var(--good);background:var(--good-soft)}.callout.good b.l{color:var(--good)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;margin:18px 0}
+.card h3:first-child{margin-top:0}
+.fig{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 12px;letter-spacing:.02em}
+.fig b{color:var(--accent);font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.grid2>*{min-width:0}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:10px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 14px;text-align:left;vertical-align:top}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap}
+tbody tr+tr td,tbody tr+tr th{border-top:1px solid var(--rule)}
+th[scope=row]{font-weight:600}
+.n{text-align:right;white-space:nowrap}
+.tcap{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:22px 0 0}.tcap b{color:var(--accent);font-weight:500}
+/* stacked bars */
+.srow{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(0,2fr) 46px;gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}
+.stack{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--track)}
+.stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:600;color:var(--txt-on)}
+.s3{background:var(--s3);color:var(--fg)!important}.s4{background:var(--s4)}.s5{background:var(--s5)}
+.srow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:2px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.hb{display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(0,2fr) 28px;gap:12px;align-items:center;margin-bottom:9px;font-size:13.5px}
+.ht{height:14px;background:var(--track);border-radius:4px;overflow:hidden}.ht i{display:block;height:100%;background:var(--s4);border-radius:4px}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.srow,.hb{grid-template-columns:1fr 40px}.srow .sl,.hb>span{grid-column:1/-1}.srow b{grid-column:2;grid-row:2}.hb b{grid-column:2;grid-row:2}}
+/* recommendation dots */
+.strip{position:relative;height:140px;margin:14px 8px 40px;border-bottom:1px solid var(--muted)}
+.strip .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--s5)}
+.strip .tk{position:absolute;left:0;right:0;top:100%}
+.strip .tk span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);padding-top:6px}
+.strip .zone{position:absolute;bottom:0;top:0;background:var(--good-soft);left:85%;right:0;border-radius:4px 4px 0 0}
+.strip .zl{position:absolute;top:6px;right:6px;font-size:11.5px;color:var(--good);font-family:var(--mono)}
+/* dumbbell */
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--body)}
+.t{font-size:13.5px;fill:var(--fg);font-weight:600}.v{font-size:12.5px;fill:var(--muted)}.ax{font-size:12px;fill:var(--muted)}
+.grid{stroke:var(--rule);stroke-width:1}.vg{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4}.link{stroke:var(--s4);stroke-width:3}
+.pre{fill:var(--card);stroke:var(--muted);stroke-width:2.5}.post{fill:var(--s5)}
+/* cards / lists */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:18px 0}
+.cards .card{margin:0}
+.num{font-family:var(--display);font-size:34px;font-weight:600;color:var(--accent);line-height:1;margin-bottom:8px}
+.cards h3{margin:0 0 6px;font-size:16.5px}.cards p{font-size:14.5px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;font-size:14.5px}
+ol.steps li::before{content:counter(s);display:block;font-family:var(--display);font-size:28px;font-weight:600;color:var(--accent);margin-bottom:4px}
+ol.steps b{display:block}
+ul.plain{padding-left:20px;max-width:none}ul.plain li{margin-bottom:8px}
+footer{padding-block:40px 70px;border-top:1px solid var(--rule);margin-top:40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--accent)}
+.top{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none}
+a{color:var(--accent)}
+.app{margin:16px 0}.app>summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent)}.app td{vertical-align:top}
+</style>
+
+<nav aria-label="Sections"><div class="wrap"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-links"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Navigate to</span></button><div class="links" id="menu-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#sample">Sample</a><a href="#expect">Expectations</a><a href="#experience">Experience</a><a href="#post">Post-visit</a><a href="#gap">Expectation gap</a><a href="#conclusion">Conclusion</a><a href="#appendix">Appendix</a></div></div></nav>
+
+<div class="wrap">
+<header>
+<p class="eyebrow">Field study · Projection mapping at Rani ki Vav, Patan · Visitor experience</p>
+<h1>Survey on impact of projection mapping show at UNESCO World Heritage site, Rani ki Vav.</h1>
+<p class="sub">Survey results were collected before and after visitors experienced the projection mapping installation at the UNESCO World Heritage site, Rani ki Vav. These results were evaluated using a framework adapted from the research paper "Evaluating Visitor Experience of Digital Interpretation and Presentation Technologies at Cultural Heritage Sites: A Case Study of the Old Town, Zuoying." <a href="https://doi.org/10.1186/s43238-020-00016-4">https://doi.org/10.1186/s43238-020-00016-4</a></p>
+<p class="byline">Survey done by: <b>Harshil Bhandari</b> (202621001)</p>
+<div class="tiles">
+<div class="tile"><b>11</b><span>respondents, all included (one is under 18)</span></div>
+<div class="tile"><b>4.73</b><span>mean overall satisfaction on a 1–5 scale</span></div>
+<div class="tile"><b>9.27</b><span>mean likelihood to recommend, out of 10</span></div>
+</div>
+</header>
+
+<section id="overview">
+<p class="kick">Executive summary</p>
+<h2>A well-liked show that kept the focus on heritage</h2>
+<p>Eleven visitors completed both questionnaires. They arrived with high expectations (means 4.09–4.18) and the show met or slightly exceeded them. All nine experience items scored between 4.00 and 4.73 on the five-point scale, every respondent was satisfied or very satisfied, and eight of eleven were promoters (9–10 out of 10) with no detractors.</p>
+<div class="callout good"><b class="l">Key finding</b><p>All eleven respondents agreed the show presented the stepwell's history and story well, and none agreed that the entertainment overshadowed the historical content. The usual concern that digital effects dilute heritage content did not appear in this sample.</p></div>
+<div class="callout warm"><b class="l">Where it fell short</b><p>Narration, music and show length scored lowest (4.00), and four of eleven respondents reported at least one problem. Crowding or an obstructed view, comfort and weather, and too many effects at once were each mentioned by two.</p></div>
+<div class="callout"><b class="l">In plain English</b><p>With only eleven people, treat these numbers as a first look at direction. They show what visitors liked and where to look more closely, and they cannot prove the show works for visitors in general.</p></div>
+</section>
+
+<section id="method">
+<p class="kick">01 · Methodology</p>
+<h2>Two linked questionnaires, analysed descriptively</h2>
+<ol class="steps">
+<li><b>Pre-visit form</b>Profile, prior heritage and digital experience, knowledge of the site, motivation, three expectation items.</li>
+<li><b>Watch the show</b>Visitors watched the projection mapping installation on site at Rani ki Vav, Patan.</li>
+<li><b>Post-visit and usability form</b>Eight experience statements, satisfaction, recommendation, gains and problems.</li>
+<li><b>Match and clean</b>Forms linked by Participant ID (11 of 11 matched). All respondents are included.</li>
+</ol>
+<h3>Framework: Norman&rsquo;s three levels of experience</h3>
+<p>Following Liu (2020), the on-site and post-visit items are organised around Norman&rsquo;s (2005) theory of three levels of user cognitive experience: visceral, behavioural and reflective. Norman argued that these levels are interrelated and together make up the overall user experience of a product. In Liu&rsquo;s survey the visceral level captured visitors&rsquo; first impressions of the display system; the behavioural level covered the experience during the visit through four areas (usability, information and knowledge, entertainment, engagement); and the reflective level captured the lasting influence of the system on the visitor. This study applies the same structure to the Rani ki Vav projection show.</p>
+<div class="cards">
+<div class="card"><h3>Visceral</h3><p>First impressions of the show: visual effects and music, and whether the narration and music could be heard comfortably.</p></div>
+<div class="card"><h3>Behavioural</h3><p>Experience while watching: usability (clear content), information (history presented well, comprehensive understanding) and engagement (willing to watch again).</p></div>
+<div class="card"><h3>Reflective</h3><p>Overall judgement afterwards: respect for the monument&rsquo;s cultural significance, entertainment not overshadowing history, and overall satisfaction.</p></div>
+</div>
+<p class="tcap"><b>Box 1.</b> Mean score by Norman level (N = 11; mean of the item means in each level)</p>
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>Items</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><td>Visceral</td><td>2</td><td>4.18</td></tr>
+<tr><td>Behavioural</td><td>4</td><td>4.27</td></tr>
+<tr><td>Reflective</td><td>3</td><td>4.54</td></tr>
+</tbody></table></div>
+<p>The assignment of items to levels follows item wording and is this study&rsquo;s own grouping. Level means combine only two to four single items each, with no reliability test at this sample size, so they are descriptive. Reflective scores were highest and visceral lowest, driven by the audio item.</p>
+<p>Both forms used five-point Likert items (1 = strongly disagree, 5 = strongly agree). Results are reported as means, standard deviations (SD) and the percentage of respondents who agreed (scores 4–5). The negatively worded item on entertainment overshadowing history was reverse-scored (6 minus the score) so that higher always means better. One respondent is under 18, outside the adult range the survey was designed for, and is included in all figures. Two planned post-visit questions returned no answers in the data export and are not reported.</p>
+</section>
+
+<section id="sample">
+<p class="kick">02 · Respondents</p>
+<h2>Young adults, mostly from Gujarat, with little prior knowledge of the site</h2>
+<div class="grid2">
+<div class="card"><h3>Who they were</h3><div class="hb"><span>Female</span><div class="ht"><i style="width:63.6%"></i></div><b>7</b></div><div class="hb"><span>Male</span><div class="ht"><i style="width:36.4%"></i></div><b>4</b></div><div class="hb"><span>Aged 21–30</span><div class="ht"><i style="width:45.5%"></i></div><b>5</b></div><div class="hb"><span>Aged 31–40</span><div class="ht"><i style="width:36.4%"></i></div><b>4</b></div><div class="hb"><span>Aged 18–20</span><div class="ht"><i style="width:9.1%"></i></div><b>1</b></div><div class="hb"><span>Under 18</span><div class="ht"><i style="width:9.1%"></i></div><b>1</b></div><div class="hb"><span>Elsewhere in Gujarat</span><div class="ht"><i style="width:63.6%"></i></div><b>7</b></div><div class="hb"><span>Other state in India</span><div class="ht"><i style="width:18.2%"></i></div><b>2</b></div><div class="hb"><span>Outside India</span><div class="ht"><i style="width:18.2%"></i></div><b>2</b></div></div>
+<div class="card"><h3>What they knew before</h3><div class="hb"><span>Knew nothing about Rani ki Vav</span><div class="ht"><i style="width:27.3%"></i></div><b>3</b></div><div class="hb"><span>Heard of it, little else</span><div class="ht"><i style="width:27.3%"></i></div><b>3</b></div><div class="hb"><span>Knew a few facts</span><div class="ht"><i style="width:36.4%"></i></div><b>4</b></div><div class="hb"><span>Knew it well</span><div class="ht"><i style="width:9.1%"></i></div><b>1</b></div><div class="hb"><span>Seen a projection show before</span><div class="ht"><i style="width:63.6%"></i></div><b>7</b></div><div class="hb"><span>Visited 1–5 heritage sites before</span><div class="ht"><i style="width:63.6%"></i></div><b>7</b></div><div class="hb"><span>Visited more than 10 sites</span><div class="ht"><i style="width:18.2%"></i></div><b>2</b></div></div>
+</div>
+<p class="fig"><b>Figure 2.1</b> Respondent counts (N = 11). Bar length is the share of eleven respondents. One respondent left the number of heritage sites visited blank.</p>
+<h3>Motivation was split between the show and the monument</h3>
+<p>Three visitors came mainly for the projection show and three for the stepwell's architecture and sculpture. Two were on a tourist itinerary, two accompanied family or friends, and one came to learn the history and culture. Earlier heritage visits relied on information boards (100%), human guides (82%) and books and historical texts (73%); projection or light-and-sound shows had been used by 55%, and AR/VR or interactive applications by 27%.</p>
+</section>
+
+<section id="expect">
+<p class="kick">03 · Pre-visit expectations</p>
+<h2>Expectations were high, and nobody expected the show to disappoint</h2>
+<p class="tcap"><b>Table 1.</b> Pre-visit expectations (N = 11)</p>
+<div class="tw"><table>
+<thead><tr><th>Expectation</th><th class="n">Mean</th><th class="n">SD</th><th class="n">% agree (4–5)</th></tr></thead>
+<tbody>
+<tr><td>The show will help me understand the history of Rani ki Vav</td><td class="n">4.09</td><td class="n">0.83</td><td class="n">73</td></tr>
+<tr><td>The show will be entertaining</td><td class="n">4.09</td><td class="n">0.70</td><td class="n">82</td></tr>
+<tr><td>The show will increase my interest in Rani ki Vav and in heritage generally</td><td class="n">4.18</td><td class="n">0.75</td><td class="n">82</td></tr>
+</tbody></table></div>
+<p>Between eight and nine of eleven agreed or strongly agreed on each item and the rest were neutral.</p>
+</section>
+
+<section id="experience">
+<p class="kick">04 · On-site experience and usability</p>
+<h2>Every item scored 4.00 or higher, with history and balance on top and audio at the bottom</h2>
+<div class="card">
+<p class="fig"><b>Figure 4.1</b> How each respondent scored each item. Numbers inside the bars are counts of respondents; the figure at right is the mean. Items are sorted by mean.</p>
+<div class="legend"><span><i class="s3"></i>3 Neutral</span><span><i class="s4"></i>4 Agree</span><span><i class="s5"></i>5 Strongly agree</span><span>No respondent scored 1 or 2 on any item</span></div>
+<div class="srow"><span class="sl">Overall satisfaction</span><div class="stack"><i class="s4" style="width:27.3%" title="3 respondent(s) scored 4">3</i><i class="s5" style="width:72.7%" title="8 respondent(s) scored 5">8</i></div><b>4.73</b></div><div class="srow"><span class="sl">History and story presented well</span><div class="stack"><i class="s4" style="width:54.5%" title="6 respondent(s) scored 4">6</i><i class="s5" style="width:45.5%" title="5 respondent(s) scored 5">5</i></div><b>4.45</b></div><div class="srow"><span class="sl">Entertainment did not overshadow history (reversed)</span><div class="stack"><i class="s4" style="width:54.5%" title="6 respondent(s) scored 4">6</i><i class="s5" style="width:45.5%" title="5 respondent(s) scored 5">5</i></div><b>4.45</b></div><div class="srow"><span class="sl">Respect for cultural significance</span><div class="stack"><i class="s3" style="width:9.1%" title="1 respondent(s) scored 3">1</i><i class="s4" style="width:36.4%" title="4 respondent(s) scored 4">4</i><i class="s5" style="width:54.5%" title="6 respondent(s) scored 5">6</i></div><b>4.45</b></div><div class="srow"><span class="sl">Visual effects and music enjoyable</span><div class="stack"><i class="s4" style="width:63.6%" title="7 respondent(s) scored 4">7</i><i class="s5" style="width:36.4%" title="4 respondent(s) scored 5">4</i></div><b>4.36</b></div><div class="srow"><span class="sl">Willing to watch again</span><div class="stack"><i class="s3" style="width:18.2%" title="2 respondent(s) scored 3">2</i><i class="s4" style="width:36.4%" title="4 respondent(s) scored 4">4</i><i class="s5" style="width:45.5%" title="5 respondent(s) scored 5">5</i></div><b>4.27</b></div><div class="srow"><span class="sl">Comprehensive understanding of history and culture</span><div class="stack"><i class="s4" style="width:72.7%" title="8 respondent(s) scored 4">8</i><i class="s5" style="width:27.3%" title="3 respondent(s) scored 5">3</i></div><b>4.27</b></div><div class="srow"><span class="sl">Could clearly understand the content</span><div class="stack"><i class="s3" style="width:18.2%" title="2 respondent(s) scored 3">2</i><i class="s4" style="width:54.5%" title="6 respondent(s) scored 4">6</i><i class="s5" style="width:27.3%" title="3 respondent(s) scored 5">3</i></div><b>4.09</b></div><div class="srow"><span class="sl">Narration and music audible, length comfortable</span><div class="stack"><i class="s3" style="width:9.1%" title="1 respondent(s) scored 3">1</i><i class="s4" style="width:81.8%" title="9 respondent(s) scored 4">9</i><i class="s5" style="width:9.1%" title="1 respondent(s) scored 5">1</i></div><b>4.00</b></div>
+</div>
+<p class="tcap"><b>Table 2.</b> Experience of the projection show (N = 11)</p>
+<div class="tw"><table>
+<thead><tr><th>Dimension</th><th>Item</th><th class="n">Mean</th><th class="n">SD</th><th class="n">% agree</th></tr></thead>
+<tbody>
+<tr><th scope="row">Information and knowledge</th><td>History and story presented well</td><td class="n">4.45</td><td class="n">0.52</td><td class="n">100</td></tr>
+<tr><td></td><td>Could clearly understand the content</td><td class="n">4.09</td><td class="n">0.70</td><td class="n">82</td></tr>
+<tr><td></td><td>Comprehensive understanding of history and culture</td><td class="n">4.27</td><td class="n">0.47</td><td class="n">100</td></tr>
+<tr><th scope="row">Entertainment</th><td>Visual effects and music enjoyable</td><td class="n">4.36</td><td class="n">0.50</td><td class="n">100</td></tr>
+<tr><th scope="row">Engagement</th><td>Willing to watch again</td><td class="n">4.27</td><td class="n">0.79</td><td class="n">82</td></tr>
+<tr><th scope="row">Heritage integration</th><td>Respect for cultural significance</td><td class="n">4.45</td><td class="n">0.69</td><td class="n">91</td></tr>
+<tr><td></td><td>Entertainment did not overshadow history (reversed)</td><td class="n">4.45</td><td class="n">0.52</td><td class="n">100</td></tr>
+<tr><th scope="row">Usability and access</th><td>Narration and music audible, length comfortable</td><td class="n">4.00</td><td class="n">0.45</td><td class="n">91</td></tr>
+</tbody></table></div>
+<p class="fig" style="margin-top:8px">The reversed item was scored as 6 minus the original score; its raw mean was 1.55.</p>
+<div class="callout"><b class="l">In plain English</b><p>Usability and access came last, as in Liu (2020), but still scored a solid 4.00. The item combines audibility and show length, so it cannot say which one one neutral respondent was reacting to.</p></div>
+</section>
+
+<section id="post">
+<p class="kick">05 · Post-visit evaluation</p>
+<h2>Most visitors were promoters, and seven in eleven had no problems</h2>
+<div class="grid2">
+<div class="card"><h3>Likelihood to recommend (0–10)</h3>
+<div class="strip"><div class="zone"></div><span class="zl">promoters 9–10</span><i class="dot" style="left:calc(80% - 9px);bottom:4px"></i><i class="dot" style="left:calc(80% - 9px);bottom:24px"></i><i class="dot" style="left:calc(80% - 9px);bottom:44px"></i><i class="dot" style="left:calc(90% - 9px);bottom:4px"></i><i class="dot" style="left:calc(90% - 9px);bottom:24px"></i><i class="dot" style="left:calc(100% - 9px);bottom:4px"></i><i class="dot" style="left:calc(100% - 9px);bottom:24px"></i><i class="dot" style="left:calc(100% - 9px);bottom:44px"></i><i class="dot" style="left:calc(100% - 9px);bottom:64px"></i><i class="dot" style="left:calc(100% - 9px);bottom:84px"></i><i class="dot" style="left:calc(100% - 9px);bottom:104px"></i><div class="tk"><span style="left:0%">0</span><span style="left:10%">1</span><span style="left:20%">2</span><span style="left:30%">3</span><span style="left:40%">4</span><span style="left:50%">5</span><span style="left:60%">6</span><span style="left:70%">7</span><span style="left:80%">8</span><span style="left:90%">9</span><span style="left:100%">10</span></div></div>
+<p class="fig" style="margin:0"><b>Figure 5.1</b> One dot per respondent. Mean 9.27, SD 0.90: 8 promoters, 3 passives (all scored 8), 0 detractors. A net promoter score of 73 is indicative only at this sample size.</p></div>
+<div class="card"><h3>What visitors gained</h3>
+<div class="hb"><span>Understood the site better</span><div class="ht"><i style="width:90.9090909090909%"></i></div><b>10</b></div><div class="hb"><span>Appreciated the projection mapping technology</span><div class="ht"><i style="width:63.63636363636363%"></i></div><b>7</b></div><div class="hb"><span>Improved understanding of the site's preservation</span><div class="ht"><i style="width:54.54545454545454%"></i></div><b>6</b></div><div class="hb"><span>Learned new facts about Rani ki Vav</span><div class="ht"><i style="width:45.45454545454545%"></i></div><b>5</b></div><div class="hb"><span>Became curious to read or learn more</span><div class="ht"><i style="width:36.36363636363637%"></i></div><b>4</b></div>
+<p class="fig" style="margin:6px 0 0"><b>Figure 5.2</b> Respondents ticking each gain (multiple answers allowed).</p></div>
+</div>
+<div class="card"><h3>Problems faced</h3>
+<div class="hb"><span>No issues reported</span><div class="ht"><i style="width:63.63636363636363%"></i></div><b>7</b></div><div class="hb"><span>Poor view, obstructed view or crowding</span><div class="ht"><i style="width:18.181818181818183%"></i></div><b>2</b></div><div class="hb"><span>Uncomfortable standing, seating or weather</span><div class="ht"><i style="width:18.181818181818183%"></i></div><b>2</b></div><div class="hb"><span>Too many effects at once</span><div class="ht"><i style="width:18.181818181818183%"></i></div><b>2</b></div><div class="hb"><span>Difficulty following the storyline</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div><div class="hb"><span>Show duration felt too long</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div><div class="hb"><span>Sound too loud, too soft or unclear</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div><div class="hb"><span>Information was difficult to read</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div><div class="hb"><span>Lighting made it hard to see details</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div><div class="hb"><span>Other issue not listed</span><div class="ht"><i style="width:9.090909090909092%"></i></div><b>1</b></div>
+<p class="fig" style="margin:6px 0 0"><b>Figure 5.3</b> Respondents ticking each problem (multiple answers allowed). Four respondents reported at least one problem. Two ticked "No issues" together with specific problems, so "No issues" was removed for them.</p></div>
+</section>
+
+<section id="gap">
+<p class="kick">06 · Expectation versus experience</p>
+<h2>The show met or slightly exceeded what visitors expected</h2>
+<div class="card">
+<p class="fig"><b>Figure 6.1</b> Mean expected score (hollow) and mean experienced score (filled) for the three comparable dimensions.</p>
+<svg viewBox="0 0 600 226" role="img" aria-label="Dumbbell chart: expected versus experienced means. History 4.09 to 4.27, entertainment 4.09 to 4.36, interest 4.18 to 4.27">
+<text x="60" y="214" text-anchor="middle" class="ax">3.5</text><line x1="60" x2="60" y1="26" y2="198" class="vg"/><text x="233" y="214" text-anchor="middle" class="ax">4.0</text><line x1="233" x2="233" y1="26" y2="198" class="vg"/><text x="407" y="214" text-anchor="middle" class="ax">4.5</text><line x1="407" x2="407" y1="26" y2="198" class="vg"/><text x="580" y="214" text-anchor="middle" class="ax">5.0</text><line x1="580" x2="580" y1="26" y2="198" class="vg"/><text x="0" y="30" class="t">History understanding</text><line x1="60" x2="580" y1="44" y2="44" class="grid"/><line x1="265" x2="327" y1="44" y2="44" class="link"/><circle cx="265" cy="44" r="7" class="pre"/><circle cx="327" cy="44" r="7" class="post"/><text x="265" y="68" text-anchor="middle" class="v">4.09</text><text x="327" y="68" text-anchor="middle" class="v">4.27</text><text x="0" y="82" class="t">Entertainment / enjoyment</text><line x1="60" x2="580" y1="96" y2="96" class="grid"/><line x1="265" x2="358" y1="96" y2="96" class="link"/><circle cx="265" cy="96" r="7" class="pre"/><circle cx="358" cy="96" r="7" class="post"/><text x="265" y="120" text-anchor="middle" class="v">4.09</text><text x="358" y="120" text-anchor="middle" class="v">4.36</text><text x="0" y="134" class="t">Interest (would watch again)</text><line x1="60" x2="580" y1="148" y2="148" class="grid"/><line x1="296" x2="327" y1="148" y2="148" class="link"/><circle cx="296" cy="148" r="7" class="pre"/><circle cx="327" cy="148" r="7" class="post"/><text x="296" y="172" text-anchor="middle" class="v">4.18</text><text x="327" y="172" text-anchor="middle" class="v">4.27</text>
+</svg>
+</div>
+<p class="tcap"><b>Table 3.</b> Expected and experienced scores (N = 11)</p>
+<div class="tw"><table>
+<thead><tr><th>Dimension</th><th>Post-visit item compared</th><th class="n">Expected</th><th class="n">Experienced</th><th class="n">Gap</th><th class="n">Met or exceeded</th></tr></thead>
+<tbody>
+<tr><th scope="row">History understanding</th><td>Comprehensive understanding</td><td class="n">4.09</td><td class="n">4.27</td><td class="n">+0.18</td><td class="n">7 of 11</td></tr>
+<tr><th scope="row">Entertainment</th><td>Visual effects and music enjoyable</td><td class="n">4.09</td><td class="n">4.36</td><td class="n">+0.27</td><td class="n">9 of 11</td></tr>
+<tr><th scope="row">Interest</th><td>Willing to watch again</td><td class="n">4.18</td><td class="n">4.27</td><td class="n">+0.09</td><td class="n">8 of 11</td></tr>
+</tbody></table></div>
+<h3>Small differences between groups, to be read with care</h3>
+<p>Visitors who had seen a projection show before (n = 7) were slightly more satisfied (4.86) than first-time viewers (n = 4; 4.50), while first-time viewers reported higher comprehensive understanding (4.50 against 4.14). Visitors with little or no prior knowledge of the site (n = 6) scored comprehensive understanding at 4.33 against 4.20 for those with some or good knowledge (n = 5), a small difference.</p>
+</section>
+
+<section id="conclusion">
+<p class="kick">Conclusion</p>
+<p>In this small sample, the projection mapping at Rani ki Vav was well received: visitors left satisfied, said they understood the site better, and felt the history was respected. The clearest improvement areas are the audio and the viewing setting. A larger sample with fuller measures and visitor comments would show whether these findings hold.</p>
+</section>
+
+<section id="appendix">
+<p class="kick">Appendix A · Questionnaires</p>
+<h2>The two questionnaires used on site</h2>
+<p>Both survey forms were completed on site and linked by Participant ID. The post-visit form combines the usability, experience and overall-evaluation items. Likert items run from 1 (strongly disagree) to 5 (strongly agree). Norman level is this study&rsquo;s own grouping of each item (see Methodology).</p>
+<details class="app" open><summary>A1. Pre-visit questionnaire (11 items)</summary>
+<div class="tw"><table><thead><tr><th>No.</th><th>Item</th><th>Response options</th></tr></thead><tbody><tr><td>P1</td><td>Gender</td><td>Female / Male</td></tr><tr><td>P2</td><td>Age group</td><td>Under 18 / 18–20 / 21–30 / 31–40</td></tr><tr><td>P3</td><td>Where do you live?</td><td>Elsewhere in Gujarat / Other state in India / Outside India</td></tr><tr><td>P4</td><td>How many different cultural heritage sites have you visited before?</td><td>1–5 / 6–10 / More than 10</td></tr><tr><td>P5</td><td>Which display or interpretation methods have you used at heritage sites before? (tick all that apply)</td><td>Information boards; Books / historical texts; Models / replicas; Human guide; Audio guide; Films / multimedia; Light-and-sound / projection shows; AR / VR / interactive apps</td></tr><tr><td>P6</td><td>Have you seen a projection mapping or light-and-sound show on a building or monument before?</td><td>No / Yes, once / Yes, several times</td></tr><tr><td>P7</td><td>How much did you know about Rani ki Vav before today?</td><td>Nothing / Heard of it, little else / Know a few facts / Know it well</td></tr><tr><td>P8</td><td>What is your MAIN reason for visiting Rani ki Vav today?</td><td>Accompanying family / friends; Part of a tourist itinerary; To experience the laser projection show; To learn its history and culture; To see the stepwell’s architecture and sculpture</td></tr><tr><td>P9</td><td>I expect the projection show to help me understand the history of Rani ki Vav.</td><td>1–5 Likert</td></tr><tr><td>P10</td><td>I expect the show to be entertaining.</td><td>1–5 Likert</td></tr><tr><td>P11</td><td>I expect the show to increase my interest in Rani Ki Vav and in heritage generally.</td><td>1–5 Likert</td></tr></tbody></table></div>
+</details>
+<details class="app" open><summary>A2. Post-visit and usability questionnaire (12 items)</summary>
+<div class="tw"><table><thead><tr><th>No.</th><th>Item</th><th>Response</th><th>Norman level</th></tr></thead><tbody><tr><td>V1</td><td>I found the visual effects and music enjoyable.</td><td>1–5 Likert</td><td>Visceral</td></tr><tr><td>V2</td><td>The narration language / music was clear and audible over surrounding noise and the length of the show were comfortable for me.</td><td>1–5 Likert</td><td>Visceral</td></tr><tr><td>B1</td><td>I could clearly understand the content of the show.</td><td>1–5 Likert</td><td>Behavioural (usability)</td></tr><tr><td>B2</td><td>I was pleased with the way the show presented the history and story of the stepwell.</td><td>1–5 Likert</td><td>Behavioural (information)</td></tr><tr><td>B3</td><td>The show gave me a comprehensive understanding of the history and culture of Rani ki Vav.</td><td>1–5 Likert</td><td>Behavioural (information)</td></tr><tr><td>B4</td><td>I would be willing to watch the show again.</td><td>1–5 Likert</td><td>Behavioural (engagement)</td></tr><tr><td>R1</td><td>The show treated the site with appropriate respect for its cultural significance.</td><td>1–5 Likert</td><td>Reflective</td></tr><tr><td>R2</td><td>The entertainment overshadowed the historical content.</td><td>1–5 Likert, negatively worded, reverse-scored</td><td>Reflective</td></tr><tr><td>R3</td><td>Overall, how satisfied are you with the projection show?</td><td>1–5 Likert</td><td>Reflective</td></tr><tr><td>R5</td><td>How likely are you to recommend the show to others?</td><td>0–10 (NPS)</td><td>—</td></tr><tr><td>O1</td><td>What did you gain from the show?</td><td>Tick all that apply: Learned new facts about Rani ki Vav; Understood the site better; Became curious to read / learn more; Appreciated the projection mapping technology; Improved understanding of the site&#x27;s preservation</td><td>—</td></tr><tr><td>O2</td><td>Did you face any of the following?</td><td>Tick all that apply: Poor view / obstructed view / crowding; Uncomfortable standing / seating / weather; Sound too loud, too soft or unclear; Too many effects at once; Not enough historical depth; Difficulty following the storyline; Visuals were not synchronized with the narration; Information was difficult to read; Lighting made it hard to see details; Show duration felt too long; Other issue not listed; No issues as such</td><td>—</td></tr></tbody></table></div>
+</details>
+</section>
+
+<footer>
+<a class="top" href="#overview">↑ Top</a>
+</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('nav'),btn=nav.querySelector('.menu-btn');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+  nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  window.matchMedia('(min-width:701px)').addEventListener('change',function(){set(false)});
+})();
+</script>
