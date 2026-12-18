@@ -34,12 +34,9 @@ button{font:inherit;color:inherit}
 .ht h1{font-weight:300;font-size:clamp(44px,8vw,96px);line-height:1.02;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .meta{font-size:13px;color:var(--mut);margin-top:26px;display:flex;gap:14px;justify-content:center;align-items:center}
 .meta i{width:7px;height:9px;border-radius:50%/60% 60% 40% 40%;background:var(--mut);display:inline-block}
-.cred{text-align:center;font-size:14px;line-height:1.5;color:var(--mut);margin:10px auto 40px;max-width:520px}
-.cred b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.cred p{margin:0 0 14px}
 /* visitor checklist: its own view at #checklist */
 .clcta{display:inline-block;margin-top:24px;background:var(--acc);color:#fff;text-decoration:none;font-size:16px;font-weight:500;padding:12px 24px;border-radius:999px}
-#checklist{display:none}body.clmode .hero,body.clmode .cred,body.clmode main{display:none}body.clmode #checklist{display:block}
+#checklist{display:none}body.clmode .hero,body.clmode main{display:none}body.clmode #checklist{display:block}
 .clp{max-width:1180px;margin:0 auto;padding:28px 20px 40px}.clback{font-size:15px}
 .clp h1{font:300 clamp(36px,6vw,64px)/1.05 Inter,sans-serif;margin:18px 0 12px}.cllead{max-width:640px;margin:0 0 20px}
 .clform{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:16px}.clform label{display:flex;flex-direction:column;gap:4px;font:500 14px Inter,sans-serif}
@@ -184,7 +181,6 @@ dl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px 14px;margin:0;f
 .tile span{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:5px}.tile span i{width:7px;height:7px;border-radius:50%}
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;font-size:15px}
 .about h3{font-size:17px;margin:0 0 4px}
-footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 20px 50px;text-align:center;font-size:14px;color:var(--mut)}
 .band{padding:clamp(28px,4vw,64px) 0}
 .linkb{border:0;background:none;padding:0;color:var(--acc);cursor:pointer;font:500 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .zbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 16px}
@@ -275,7 +271,6 @@ nav.top .navcta{background:var(--acc);color:#fff;padding:8px 14px;border-radius:
 @media(max-width:520px){nav.top .hide{display:none}nav.top span{gap:14px}}
 .hero{height:min(calc(100svh - 56px),860px)}
 .sticky{top:56px;height:calc(100svh - 56px)}
-footer{background:var(--ink);color:#cfc7bf;border:0;margin-top:80px;padding:48px 20px 56px;line-height:1.8}footer a{color:#fff}
 
 /* phone layout */
 .nestwrap{scrollbar-width:thin}
@@ -299,7 +294,7 @@ footer{background:var(--ink);color:#cfc7bf;border:0;margin-top:80px;padding:48px
 }
 
 /* views: home = banner + field guide; story = one chapter at a time; about; checklist */
-body[data-v=home] :is(main,#about),body[data-v=story] :is(.hero,.cred,#guide,#about),body[data-v=about] :is(.hero,main,#guide),body.clmode :is(#guide,#about){display:none}
+body[data-v=home] :is(main,#about),body[data-v=story] :is(.hero,#guide,#about),body[data-v=about] :is(.hero,main,#guide),body.clmode :is(#guide,#about){display:none}
 nav.top a[aria-current=page]:not(.navcta){color:var(--acc);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .hero{height:min(calc(100svh - 56px),720px)}
 .clcta.sec{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);margin-left:8px}
@@ -314,7 +309,7 @@ main{max-width:1320px;margin:0 auto;padding:28px max(16px,3vw) 20px;display:grid
 .chnav a{border:1px solid var(--line);border-radius:8px;padding:14px 18px;text-decoration:none;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif}.chnav a:hover{border-color:var(--acc)}
 .chnav a span{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-bottom:2px}.chnav .nx{grid-column:2;text-align:right}
 main .note{position:static!important;width:auto!important;text-align:left!important;border:0!important;border-left:2px solid var(--line)!important;padding:0 0 0 12px!important;margin:0 0 1.2em!important}
-#about{max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}.cred{margin-top:48px}
+#about{max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}
 @media(max-width:900px){
  main{display:block;padding:0 0 20px}
  .toc{top:56px;z-index:20;display:flex;gap:8px;overflow-x:auto;max-height:none;background:rgb(255 255 255/.97);border-bottom:1px solid var(--line);padding:10px 16px;scrollbar-width:none;margin-bottom:24px}
@@ -355,11 +350,6 @@ main .note{position:static!important;width:auto!important;text-align:left!import
   <a class="clcta sans" href="#checklist">Start your bird checklist</a> <a class="clcta sec sans" href="#guide">Explore the birds</a>
  </div>
 </header>
-<div class="cred sans">
- <p><b>Paintings</b>Harshil Bhandari, watercolour on handmade paper, with AI images in the same style</p>
- <p><b>Data</b>The DAU Bird Matrix and campus checklists on eBird, Cornell Lab of Ornithology</p>
- 
-</div>
 
 <main>
 <div class="col">
@@ -628,10 +618,11 @@ main .note{position:static!important;width:auto!important;text-align:left!import
 <section class="band" id="guide">
  <div class="wide">
   <p class="part sans" style="text-align:center">Field guide</p>
-  <h2 style="text-align:center">All <span data-k="n"></span> Birds</h2>
+  <h2 style="text-align:center">for birds at DAU campus</h2>
   <div class="gtools"><input id="gQ" list="names" placeholder="Search by name, colour or habitat…" aria-label="Search the field guide"><div id="gSeg" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="gHab" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by where the bird lives"></div><div id="gEase" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by how easy the bird is to see"></div></div>
   <div class="grid" id="grid"></div>
   <p class="small" id="gcount" style="margin-top:12px"></p>
+  <p style="text-align:center;margin:28px 0 0"><a class="clcta sec sans" href="#top" style="margin:0">↑ Back to top</a></p>
  </div>
 </section>
 
@@ -663,7 +654,6 @@ main .note{position:static!important;width:auto!important;text-align:left!import
   <p class="small" id="clMsg"></p>
  </div>
 </section>
-<footer class="sans"><a href="#checklist">Make your own DAU bird checklist</a><br>Birds of DAU · Dhirubhai Ambani University, Gandhinagar<br>Bird calls are recordings shared on Wikimedia Commons under free licences; each profile credits its recordist.</footer>
 
 <datalist id="names"></datalist>
 <div id="tip" role="tooltip"></div>
@@ -1733,7 +1723,7 @@ plume.addEventListener('mouseleave',hideTip);
 <script>{
 // group the flat story into chapters (each starts at a feather row), move guide and about out of the story
 const main=document.querySelector('main'),guide=document.getElementById('guide'),about=document.getElementById('about');
-main.after(guide);guide.after(about);guide.after(document.querySelector('.cred'));
+main.after(guide);guide.after(about);
 const kids=[...main.children],ch=[];let cur=null;
 kids.forEach(k=>{if(!cur||k.matches('svg.fr')){cur={els:[]};ch.push(cur)}cur.els.push(k)});
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
