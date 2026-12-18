@@ -1,0 +1,30 @@
+name: birds-check
+on: push
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: wait for pages
+        run: sleep 60
+      - name: check every file from the live address
+        run: |
+          base=https://harshilbhandari.com/site-assets/birds-of-dau
+          ok=0; bad=0
+          for u in "$base" "$base/"; do echo "== $u"; curl -sI "$u" | grep -iE '^(HTTP|location|content-type)'; done
+          while read p s; do
+            got=$(curl -fsSL --retry 2 "$base/$p" | sha1sum | cut -d' ' -f1)
+            if [ "$got" = "$s" ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "BAD $p"; fi
+          done < .birds-check.txt
+          echo "OK=$ok BAD=$bad" | tee result.txt
+          for u in "$base" "$base/" "$base/calls/asian-koel.mp3"; do echo "== $u"; curl -sI "$u" | grep -iE '^(HTTP|location|content-type)'; done | tee -a result.txt
+      - name: save result and clean up
+        if: always()
+        run: |
+          git rm -q .github/workflows/birds-check.yml .birds-check.txt
+          mkdir -p _checks && mv result.txt _checks/birds.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -m "Birds of DAU live check result" && git push
